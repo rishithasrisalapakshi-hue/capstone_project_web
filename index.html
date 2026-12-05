@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#090d18" />
+<title>NEURA — AI Task Manager</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">✳</div> NEURA<span style="color:var(--cyan)">.</span></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="nav">
+    <button class="active" data-view="all"><span class="nav-icon">▦</span> Overview</button>
+    <button data-view="today"><span class="nav-icon">◷</span> My day <span class="count" id="todayCount">0</span></button>
+    <button data-view="upcoming"><span class="nav-icon">▤</span> Upcoming</button>
+    <button data-view="completed"><span class="nav-icon">✓</span> Completed</button>
+  </nav>
+  <div style="height:28px"></div><div class="nav-label">INTELLIGENCE</div>
+  <nav class="nav"><button id="sidebarFocus"><span class="nav-icon">✧</span> AI focus plan</button><button id="sidebarInsights"><span class="nav-icon">⌁</span> Productivity insights</button></nav>
+  <div class="side-bottom">
+    <div class="ai-mini"><div class="spark">✧</div><h4>Your AI workspace</h4><p>Turn busy days into focused progress. Let NEURA help you prioritize.</p><button class="upgrade" id="sideAi">Explore AI assistant ↗</button></div>
+    <div class="profile"><div class="avatar">N</div><div><strong>Nova User</strong><small>Personal workspace</small></div></div>
+  </div>
+</aside>
+<main>
+  <header class="topbar"><div><div class="eyebrow">WEDNESDAY, DECEMBER 02, 2026</div><h1>Good evening, Nova <span style="color:var(--orange)">✦</span></h1></div><div class="top-actions"><div class="date-chip" id="dateChip">◷ &nbsp; Your workspace</div><button class="icon-btn" id="notifyBtn" title="Notifications">♧</button><button class="icon-btn" id="addTop" title="Add task">＋</button></div></header>
+  <section class="hero"><div><div class="tag">✧ &nbsp; YOUR AI COMMAND CENTER</div><h2>Make space for what matters.</h2><p>Your goals, tasks, and ideas — organized in one intelligent workspace. Take a breath. We'll handle the busywork together.</p></div><button id="heroAi">✧ &nbsp; Generate my focus plan</button></section>
+  <section class="stats">
+    <div class="stat"><div class="stat-head">Tasks in progress <span class="stat-icon">◉</span></div><div class="stat-num" id="activeStat">0</div><div class="stat-foot">Keep your momentum going</div></div>
+    <div class="stat"><div class="stat-head">Completed today <span class="stat-icon">↗</span></div><div class="stat-num" id="doneStat">0</div><div class="stat-foot"><span class="positive">●</span> Every step counts</div></div>
+    <div class="stat"><div class="stat-head">Due today <span class="stat-icon">◷</span></div><div class="stat-num" id="dueStat">0</div><div class="stat-foot">Stay ahead of the clock</div></div>
+    <div class="stat"><div class="stat-head">Your completion <span class="stat-icon">✧</span></div><div class="stat-num" id="rateStat">0%</div><div class="stat-foot">Across your current tasks</div></div>
+  </section>
+  <div class="content-grid">
+    <section class="panel"><div class="panel-head"><div><h3 id="listTitle">Your tasks</h3><div class="sub" id="listSubtitle">A clear mind starts with a clear list.</div></div><button class="text-btn" id="addTaskBtn">＋ New task</button></div>
+      <div class="filters"><button class="filter active" data-filter="all">All tasks</button><button class="filter" data-filter="high">High priority</button><button class="filter" data-filter="medium">Medium</button><button class="filter" data-filter="low">Low</button></div>
+      <div class="task-list" id="taskList"></div>
+    </section>
+    <aside class="panel"><div class="panel-head"><div><h3>Daily momentum</h3><div class="sub">Small wins add up to big things.</div></div><span style="color:var(--cyan)">✧</span></div>
+      <div class="progress-wrap"><div class="progress-top"><span>Today's progress</span><strong id="progressLabel">0%</strong></div><div class="bar"><span id="progressBar"></span></div></div>
+      <div class="focus-card"><div class="focus-top">✧ &nbsp; NEURA SUGGESTS</div><h4 id="suggestionTitle">Start with one meaningful task</h4><p id="suggestionText">Your AI assistant will find a smart next step based on your task list.</p><button id="suggestionBtn">Build my focus plan →</button></div>
+      <div class="panel-head" style="margin-bottom:14px"><div><h3>Up next</h3><div class="sub">Your upcoming priorities</div></div></div>
+      <div class="schedule" id="schedule"></div>
+    </aside>
+  </div>
+</main>
+</div>
+<div class="modal-backdrop" id="modalBackdrop"><form class="modal" id="taskForm"><h2 id="modalTitle">Create a task</h2><div class="field"><label for="taskName">TASK NAME</label><input id="taskName" required maxlength="90" placeholder="e.g. Prepare project presentation" /></div><div class="field"><label for="taskDate">DUE DATE</label><input id="taskDate" type="date" required /></div><div class="field"><label for="taskPriority">PRIORITY</label><select id="taskPriority"><option value="high">High priority</option><option value="medium" selected>Medium priority</option><option value="low">Low priority</option></select></div><div class="modal-actions"><button type="button" id="cancelModal">Cancel</button><button class="primary" type="submit">Save task ↗</button></div></form></div>
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
